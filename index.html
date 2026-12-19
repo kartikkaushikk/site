@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Kartik Kaushik, iOS developer in Delhi. Swift Student Challenge 2026 winner." />
   <title>Kartik Kaushik · iOS Developer</title>
-  <script type="module" crossorigin src="/site/assets/index-C4L9gJs9.js"></script>
-  <link rel="stylesheet" crossorigin href="/site/assets/index-D7vgB62F.css">
+  <script type="module" crossorigin src="/site/assets/index-C3SnEaA-.js"></script>
+  <link rel="stylesheet" crossorigin href="/site/assets/index-ZvuEiWPD.css">
 </head>
 <body class="nb">
   <a class="skip" href="#main">Skip to content</a>
@@ -15,7 +15,6 @@
     <div class="wrap head-row">
       <a class="logo" href="#top" aria-label="Kartik Kaushik, home">
         <img src="/site/img/logo.png" width="64" height="64" alt="" />
-        <svg class="ring" viewBox="0 0 100 60" aria-hidden="true"><path d="M70 8 C 40 0, 6 10, 8 32 C 10 54, 70 58, 90 38 C 102 24, 84 6, 58 7" /></svg>
         <span class="tip" aria-hidden="true">
           <svg viewBox="0 0 48 40"><path d="M42 36 C 30 38, 12 32, 8 8 M8 8 L3 17 M8 8 L17 12" /></svg>
           <span>smolvamp</span>
@@ -259,27 +258,27 @@
             </div>
             <div class="pg-controls">
               <label class="pg-knob">
-                <span class="pen">amplitude</span>
-                <input type="range" min="0.5" max="2.5" step="0.1" value="1.5" data-knob="amp" />
-                <output>1.5</output>
-              </label>
-              <label class="pg-knob">
-                <span class="pen">frequency</span>
-                <input type="range" min="0.5" max="4" step="0.1" value="2.0" data-knob="freq" />
-                <output>2.0</output>
+                <span class="pen">heartbeat</span>
+                <input type="range" min="-10" max="10" step="0.1" value="9.8" data-knob="heartbeat" aria-label="heartbeat, from -10 to 10" />
+                <output>9.8</output>
               </label>
             </div>
             <div class="pg-code">
-              <p class="file">Monitor.swift</p>
-<pre><code><span class="k">let</span> heartbeat = WaveFunction.sine * 0.3
-  + WaveFunction.gaussian(width: 0.1)
+              <p class="file">HeartView.swift</p>
+<pre><code>TimelineView(.animation) { clock <span class="k">in</span>
+  <span class="k">let</span> heartbeat = 10 * sin(clock.date.timeIntervalSinceReferenceDate)
+  <span class="c">// now: </span><b data-bind="heartbeat">9.8</b>
 
-WaveView(heartbeat)
-  .waveform(amplitude: <b data-bind="amp">1.5</b>, frequency: <b data-bind="freq">2.0</b>)
-  .waveStyle(.neon)
-  .animated(speed: 1.5)</code></pre>
+  WaveView { x <span class="k">in</span>
+    pow(abs(x), 2.0 / 3.0)
+      + 0.6 * sin(heartbeat * .pi * x) * (5 - x * x)
+  }
+  .xRange(-2.25...2.25)
+  .render2D()
+  .animated(false)
+}</code></pre>
             </div>
-            <p class="pen pg-caption">drag the sliders: the code and the wave move together<small>9 modifiers in 1.0, cut from 24, nothing broke</small></p>
+            <p class="pen pg-caption">it beats on its own: drag the slider and the code follows<small>9 modifiers in 1.0, cut from 24, nothing broke</small></p>
           </div>
           <div class="entry-text" data-in>
             <span class="num" aria-hidden="true">04</span>
@@ -354,9 +353,10 @@ WaveView(heartbeat)
               </figure>
             </div>
           </li>
-          <li class="log-item is-job" data-in>
+          <li class="log-item is-job has-two" data-in>
             <p class="log-date pen">May – Jun 2026</p>
             <div class="log-body">
+              <span class="stamp" aria-hidden="true">Intern · 2026</span>
               <h3>iOS development intern, Infosys</h3>
               <p class="log-kind"><span class="hl">Experience</span> · Mysore</p>
               <p class="log-project">Built <strong>Navi Mudra</strong>: a loan platform with a borrower app and a bank operations app, in a team of 10. <a class="inline" href="https://github.com/kartikkaushikk/Navi-Mudra" target="_blank" rel="noopener">On GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
@@ -366,6 +366,20 @@ WaveView(heartbeat)
                 <li>Borrower sign-in, OTP and reset screens; first MVVM models for both apps.</li>
               </ul>
               <p class="stack">SwiftUI · Swift Charts · Codable · Swift Testing · Instruments · Jira</p>
+              <p class="pen job-note">
+                <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M8 36 C 6 20, 18 10, 40 6 M40 6 L31 2 M40 6 L33 15" /></svg>
+                this one had Jira tickets and a team of 10
+              </p>
+            </div>
+            <div class="log-media">
+              <figure class="polaroid" style="--tilt: -3deg">
+                <img src="/site/img/infosys/team.webp" width="1100" height="833" loading="lazy" alt="Kartik with the other interns in lanyards and badges on the steps in front of a faceted glass building at Infosys, Mysore, many flashing peace signs" style="object-position: 50% 60%" />
+                <figcaption class="pen">the group</figcaption>
+              </figure>
+              <figure class="polaroid tall" style="--tilt: 2.5deg">
+                <img src="/site/img/infosys/dome.webp" width="800" height="1067" loading="lazy" alt="The faceted glass dome of the Infosys campus in Mysore seen through trees under a blue sky, with interns walking the path below" style="object-position: 50% 55%" />
+                <figcaption class="pen">Mysore campus</figcaption>
+              </figure>
             </div>
           </li>
           <li class="log-item has-two" data-in>
@@ -409,7 +423,7 @@ WaveView(heartbeat)
             <p class="log-date pen">Oct 2026</p>
             <div class="log-body">
               <h3>Shipped Chalk &amp; Sum</h3>
-              <p>My first game on the App Store, made solo. Version 1.0.1 followed a week later.</p>
+              <p>My first game on the App Store, made for iPhone Duo. Version 1.0.1 followed a week later.</p>
             </div>
           </li>
           <li class="log-item is-side" data-in>
