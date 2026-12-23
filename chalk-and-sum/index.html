@@ -31,7 +31,6 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
-<link rel="preload" as="image" href="images/iphone-make-the-sum.jpg">
 <link rel="stylesheet" href="style.css">
 
 <script type="application/ld+json">
@@ -135,37 +134,81 @@
 </script>
 </head>
 <body>
-<main>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <!-- chalk: speckle the edges of big strokes with a little noise -->
+  <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.4" result="holes"/>
+    <feComposite in="SourceGraphic" in2="holes" operator="in" result="dusty"/>
+    <feDisplacementMap in="dusty" in2="grain" scale="1.6"/>
+  </filter>
+</svg>
 
-<header class="hero">
-  <img class="icon" src="images/icon-192.png" width="96" height="96" alt="Chalk &amp; Sum app icon: two magnet tiles with a chalk swap arrow">
-  <h1>Chalk &amp; Sum</h1>
-  <p class="lede">A calm math puzzle for iPhone, drawn in chalk. Swap the magnet tiles, add + − × ÷, and make the sum.</p>
-  <p><a class="cta" href="https://apps.apple.com/app/id6817104799" data-goatcounter-click="app-store-button" data-goatcounter-title="Download on the App Store">Download on the App Store</a></p>
-  <p class="muted small">Free · iPhone · iOS 26 or later · Coming 23 October 2026</p>
+<header class="bar">
+  <a class="brand" href="./"><img src="images/icon-192.png" width="36" height="36" alt=""> Chalk &amp; Sum</a>
+  <a class="pill small" href="https://apps.apple.com/app/id6817104799" data-goatcounter-click="app-store-bar">App Store <span aria-hidden="true">↗</span></a>
 </header>
 
+<main>
+
+<section class="hero">
+  <div class="intro">
+    <img class="icon" src="images/icon-192.png" width="96" height="96" alt="Chalk &amp; Sum app icon: two magnet tiles with a chalk swap arrow">
+    <h1 class="chalk">Chalk &amp; Sum</h1>
+    <p class="lede">A calm math puzzle for iPhone, drawn in chalk. Swap the magnet tiles, add + − × ÷, and make the sum.</p>
+    <p><a class="cta" href="https://apps.apple.com/app/id6817104799" data-goatcounter-click="app-store-button" data-goatcounter-title="Download on the App Store">Download on the App Store</a></p>
+    <p class="meta">Free · iPhone · iOS 26 or later · Out now</p>
+  </div>
+
+  <div class="board" role="group" aria-labelledby="try-title" aria-describedby="try-help">
+    <p class="board-label" id="try-title">Can you make</p>
+    <p class="target chalk" aria-label="24">24</p>
+    <div class="line" data-line>
+      <!-- tiles and gaps are filled in by board.js; this is the puzzle as it starts -->
+      <span class="tile">3</span><span class="gap"></span><span class="tile">3</span><span class="gap"></span><span class="tile">6</span><span class="gap"></span><span class="tile">5</span>
+    </div>
+    <p class="status" data-status aria-live="polite"></p>
+    <p class="help" id="try-help">Drag the tiles to swap them. Tap a gap to place + − × ÷.</p>
+    <div class="tray" aria-hidden="true"><i></i><i class="pink"></i><i class="blue"></i><b></b></div>
+  </div>
+</section>
+
 <section aria-labelledby="screens">
-  <h2 id="screens">Screenshots</h2>
+  <h2 id="screens" class="chalk">Screenshots</h2>
   <div class="shots">
-    <figure class="tall">
-      <img src="images/iphone-make-the-sum.jpg" width="593" height="1290" alt="Chalk &amp; Sum level 23 on iPhone: make 24 from the tiles 3, 3, 6 and 5, with chalk doodles around the target." fetchpriority="high">
-      <figcaption>Make 24 from 3, 3, 6 and 5.</figcaption>
+    <figure class="shot phone tilt-l">
+      <div class="device iphone">
+        <div class="screen"><img src="images/make-41.webp" width="600" height="1067" loading="lazy" alt="Chalk &amp; Sum on iPhone: Bet you can't. Can you make 41 from the tiles 6, 8, 7 and 9?"></div>
+        <img class="bezel" src="images/bezel-iphone.png" width="490" height="1000" alt="">
+      </div>
+      <figcaption>Can you make 41?</figcaption>
     </figure>
-    <figure>
-      <img src="images/app-store-search.jpg" width="1600" height="1066" alt="Make the sum: calm number puzzles in chalk, shown on an iPhone chalkboard." loading="lazy">
-      <figcaption>Calm number puzzles, no timers.</figcaption>
-    </figure>
-    <figure>
-      <img src="images/iphone-duo-book-layout.jpg" width="1600" height="1125" alt="Chalk &amp; Sum on iPhone Duo: the target on the left page and the tiles, operators and Submit on the right page." loading="lazy">
+    <figure class="shot book">
+      <div class="spread">
+        <div class="page left">
+          <div class="glass"><img src="images/duo-left.webp" width="520" height="732" loading="lazy" alt="Left page: the target 24 on the chalkboard with doodles around it"></div>
+          <img class="bezel" src="images/bezel-duo-left.png" width="516" height="749" alt="">
+        </div>
+        <div class="page right">
+          <div class="glass"><img src="images/duo-right.webp" width="520" height="732" loading="lazy" alt="Right page: the tiles 3, 3, 6 and 5, the operators and Submit"></div>
+          <img class="bezel" src="images/bezel-duo-right.png" width="515" height="749" alt="">
+        </div>
+      </div>
       <figcaption>On iPhone Duo it opens like a book.</figcaption>
+    </figure>
+    <figure class="shot closed tilt-r">
+      <div class="device duo-closed">
+        <div class="glass"><img src="images/duo-solved.webp" width="800" height="1164" loading="lazy" alt="Level 12 solved on the outer screen: 15 − 9 − 2 + 1 makes 5, with Retry and Next level buttons"></div>
+        <img class="bezel" src="images/bezel-duo-closed.png" width="525" height="732" alt="">
+      </div>
+      <figcaption>Level 12, solved on the outer screen.</figcaption>
     </figure>
   </div>
 </section>
 
 <section aria-labelledby="how">
-  <h2 id="how">How to play</h2>
-  <ol>
+  <h2 id="how" class="chalk">How to play</h2>
+  <ol class="steps">
     <li>A target number is written in chalk at the top of the board.</li>
     <li>Drag the magnet tiles to swap them into any order.</li>
     <li>Place + − × ÷ between them, and brackets on later levels.</li>
@@ -174,8 +217,8 @@
 </section>
 
 <section aria-labelledby="features">
-  <h2 id="features">What's inside</h2>
-  <ul>
+  <h2 id="features" class="chalk">What's inside</h2>
+  <ul class="inside">
     <li><strong>60 hand-made levels</strong> across 6 chapters, from a gentle start to real brain teasers.</li>
     <li><strong>A daily puzzle</strong> with a gentle streak that forgives one missed day a week.</li>
     <li><strong>Relax mode:</strong> endless puzzles at your own pace.</li>
@@ -188,26 +231,35 @@
 </section>
 
 <section aria-labelledby="faq">
-  <h2 id="faq">Common questions</h2>
-  <h3>Is Chalk &amp; Sum free?</h3>
-  <p>Yes. It's free to download and play, with occasional ads between levels. A one-time Remove Ads purchase turns them off, and optional coin packs buy extra doodles.</p>
-  <h3>How do I move my progress to a new phone?</h3>
-  <p>Leave iCloud sync on in Settings and sign in with the same Apple ID on the new device.</p>
-  <h3>I bought Remove Ads but still see ads.</h3>
-  <p>Open the Store or Settings in the game and tap Restore purchases.</p>
-  <h3>How do I get more hints?</h3>
-  <p>You get 3 free hints every day, one more for finding every way on a level, and you can watch an optional ad for another.</p>
+  <h2 id="faq" class="chalk">Common questions</h2>
+  <details>
+    <summary>Is Chalk &amp; Sum free?</summary>
+    <p>Yes. It's free to download and play, with occasional ads between levels. A one-time Remove Ads purchase turns them off, and optional coin packs buy extra doodles.</p>
+  </details>
+  <details>
+    <summary>How do I move my progress to a new phone?</summary>
+    <p>Leave iCloud sync on in Settings and sign in with the same Apple ID on the new device.</p>
+  </details>
+  <details>
+    <summary>I bought Remove Ads but still see ads.</summary>
+    <p>Open the Store or Settings in the game and tap Restore purchases.</p>
+  </details>
+  <details>
+    <summary>How do I get more hints?</summary>
+    <p>You get 3 free hints every day, one more for finding every way on a level, and you can watch an optional ad for another.</p>
+  </details>
 </section>
 
-<section aria-labelledby="support">
-  <h2 id="support">Support</h2>
+<section aria-labelledby="support" class="support">
+  <h2 id="support" class="chalk">Support</h2>
   <p>Found a bug or have an idea? Email <a href="mailto:kartik14704@gmail.com">kartik14704@gmail.com</a>. It helps to mention your device, your iOS version and the level you were on.</p>
 </section>
 
 </main>
 <footer>
-  <p>Made by Kartik Kaushik · <a href="privacy/">Privacy Policy</a></p>
+  <p>Made by <a href="/">Kartik Kaushik</a> · <a href="privacy/">Privacy Policy</a></p>
 </footer>
+<script src="board.js" defer></script>
 <script data-goatcounter="https://chalkandsum.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

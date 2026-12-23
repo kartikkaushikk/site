@@ -1,151 +1,276 @@
-/**
- * WaveQuest Web Controller
- * Implements high-fidelity, minimal mathematical wave animations on HTML5 Canvas.
- */
+// WaveQuest page: a live oscilloscope the visitor bends, five levels of wave physics,
+// and a teaser video that only talks to YouTube after a click.
+(() => {
+  'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
-    
-    // ----------------------------------------------------------------
-    // 1. Hero Canvas: Subtle Superposition Background Waves
-    // ----------------------------------------------------------------
-    const heroCanvas = document.getElementById('hero-canvas');
-    if (heroCanvas) {
-        const ctx = heroCanvas.getContext('2d');
-        let time = 0;
+  const canvas = document.getElementById('scope');
+  const ctx = canvas.getContext('2d');
+  const nameEl = document.getElementById('scope-name');
+  const readoutEl = document.getElementById('readout');
+  const formulaEl = document.getElementById('formula');
+  const keys = Array.from(document.querySelectorAll('.key'));
 
-        function resizeHeroCanvas() {
-            heroCanvas.width = heroCanvas.parentElement.clientWidth;
-            heroCanvas.height = heroCanvas.parentElement.clientHeight;
-        }
+  const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = reduceQuery.matches;
 
-        resizeHeroCanvas();
-        window.addEventListener('resize', resizeHeroCanvas);
+  const TRACE = '#5ef2ff';
+  const GOLD = '#ffd84a';
+  const WINDOW = 2; // seconds of signal across the screen
+  const TAU = Math.PI * 2;
+  const fmt = (n) => n.toFixed(2);
 
-        function animateHero() {
-            ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
-            
-            const width = heroCanvas.width;
-            const height = heroCanvas.height;
-            const centerY = height * 0.5;
+  // Each level: the pointer sets x ∈ [0,1] (frequency) and y ∈ [0,1] (amplitude).
+  // `y(t)` is the exact formula shown; `gain` only scales it to fit the screen (volts per division).
+  const levels = [
+    {
+      name: 'Level 1 · Pure Tone',
+      label: 'a pure tone sine wave',
+      formula: 'y(t) = A · sin(2πft)',
+      freq: (x) => 0.5 + x * 4.5,
+      gain: 1,
+      y: (t, A, f) => A * Math.sin(TAU * f * t),
+      readout: (A, f) => `f ${fmt(f)} Hz · A ${fmt(A)}`,
+    },
+    {
+      name: 'Level 2 · Superposition',
+      label: 'a superposition of a fundamental and two harmonics',
+      formula: 'y(t) = A · [sin(2πft) + ½ sin(4πft) + ⅓ sin(6πft)]',
+      freq: (x) => 0.5 + x * 2.5,
+      gain: 1 / 1.6,
+      y: (t, A, f) => A * (Math.sin(TAU * f * t) + Math.sin(TAU * 2 * f * t) / 2 + Math.sin(TAU * 3 * f * t) / 3),
+      parts: (t, A, f) => [A * Math.sin(TAU * f * t), (A / 2) * Math.sin(TAU * 2 * f * t), (A / 3) * Math.sin(TAU * 3 * f * t)],
+      readout: (A, f) => `f ${fmt(f)} Hz · A ${fmt(A)}`,
+    },
+    {
+      name: 'Level 3 · Interference',
+      label: 'two close frequencies interfering into beats',
+      formula: 'y(t) = A · [sin(2πf<sub>1</sub>t) + sin(2πf<sub>2</sub>t)] = 2A · cos(π(f<sub>1</sub>−f<sub>2</sub>)t) · sin(π(f<sub>1</sub>+f<sub>2</sub>)t)',
+      freq: (x) => 2 + x * 4, // f₁; f₂ is fixed
+      f2: 4,
+      gain: 1 / 2,
+      y: (t, A, f) => A * (Math.sin(TAU * f * t) + Math.sin(TAU * 4 * t)),
+      envelope: (t, A, f) => Math.abs(2 * A * Math.cos(Math.PI * (f - 4) * t)),
+      readout: (A, f) => `f1 ${fmt(f)} Hz · f2 4.00 Hz · beat ${fmt(Math.abs(f - 4))} Hz`,
+    },
+    {
+      name: 'Level 4 · Damping',
+      label: 'a damped oscillation decaying exponentially',
+      formula: 'y(t) = A · e<sup>−γt</sup> · sin(2πft), γ = 1.5 s<sup>−1</sup>',
+      freq: (x) => 1 + x * 5,
+      gain: 1,
+      gamma: 1.5,
+      anchored: true, // the decay starts at the left edge; only the phase moves
+      y: (t, A, f, phase) => A * Math.exp(-1.5 * t) * Math.sin(TAU * f * t - phase),
+      envelope: (t, A) => A * Math.exp(-1.5 * t),
+      readout: (A, f) => `f ${fmt(f)} Hz · A ${fmt(A)} · γ 1.50 s⁻¹`,
+    },
+    {
+      name: 'Level 5 · Modulation',
+      label: 'an amplitude-modulated carrier wave',
+      formula: 'y(t) = A · [1 + m · cos(2πf<sub>m</sub>t)] · sin(2πf<sub>c</sub>t), m = 0.6, f<sub>m</sub> = 0.75 Hz',
+      freq: (x) => 3 + x * 9, // carrier
+      gain: 1 / 1.6,
+      y: (t, A, f) => A * (1 + 0.6 * Math.cos(TAU * 0.75 * t)) * Math.sin(TAU * f * t),
+      envelope: (t, A) => A * (1 + 0.6 * Math.cos(TAU * 0.75 * t)),
+      readout: (A, f) => `fc ${fmt(f)} Hz · fm 0.75 Hz · A ${fmt(A)}`,
+    },
+  ];
 
-            // Renders 2 ultra-thin, low-opacity overlapping sinusoidal paths
-            const waves = [
-                { amp: 35, freq: 0.002, speed: 0.015, color: 'rgba(255, 255, 255, 0.06)' },
-                { amp: 20, freq: 0.004, speed: -0.02, color: 'rgba(0, 229, 255, 0.04)' }
-            ];
+  let level = 0;
+  // where the pointer wants the controls, and where they are now (eased toward the target)
+  const target = { x: 0.3, y: 0.75 };
+  const now = { x: 0.3, y: 0.75 };
+  let time = 0;
+  let last = 0;
+  let raf = 0;
+  let onScreen = true;
+  let w = 0, h = 0, dpr = 1;
 
-            waves.forEach(wave => {
-                ctx.beginPath();
-                ctx.strokeStyle = wave.color;
-                ctx.lineWidth = 1;
-                
-                for (let x = 0; x < width; x += 3) {
-                    // Muted amplitude fade towards the edges
-                    const edgeFade = Math.sin((x / width) * Math.PI);
-                    const y = centerY + Math.sin(x * wave.freq + time * wave.speed) * wave.amp * edgeFade;
-                    
-                    if (x === 0) {
-                        ctx.moveTo(x, y);
-                    } else {
-                        ctx.lineTo(x, y);
-                    }
-                }
-                ctx.stroke();
-            });
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(1, Math.round(rect.width));
+    h = Math.max(1, Math.round(rect.height));
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
 
-            time += 1.0;
-            requestAnimationFrame(animateHero);
-        }
+  function drawGrid() {
+    ctx.fillStyle = '#020506';
+    ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(94,242,255,0.09)';
+    ctx.beginPath();
+    for (let i = 1; i < 10; i++) { const x = Math.round((w * i) / 10) + 0.5; ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+    for (let i = 1; i < 8; i++) { const y = Math.round((h * i) / 8) + 0.5; ctx.moveTo(0, y); ctx.lineTo(w, y); }
+    ctx.stroke();
+    // centre axes with minor ticks
+    ctx.strokeStyle = 'rgba(94,242,255,0.22)';
+    ctx.beginPath();
+    const cy = Math.round(h / 2) + 0.5, cx = Math.round(w / 2) + 0.5;
+    ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, h);
+    for (let i = 1; i < 50; i++) { const x = Math.round((w * i) / 50) + 0.5; ctx.moveTo(x, cy - 3); ctx.lineTo(x, cy + 3); }
+    for (let i = 1; i < 40; i++) { const y = Math.round((h * i) / 40) + 0.5; ctx.moveTo(cx - 3, y); ctx.lineTo(cx + 3, y); }
+    ctx.stroke();
+  }
 
-        animateHero();
+  // plot a function of t across the screen; `fn(t)` returns signal units, scaled by gain
+  function plot(fn, gain, color, width, alpha, dash) {
+    const amp = h * 0.42 * gain;
+    const mid = h / 2;
+    const steps = Math.min(900, Math.max(240, Math.round(w * 1.5)));
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const v = fn(u * WINDOW);
+      const y = Math.max(2, Math.min(h - 2, mid - v * amp));
+      if (i === 0) ctx.moveTo(u * w, y); else ctx.lineTo(u * w, y);
     }
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.setLineDash(dash || []);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+  }
 
-    // ----------------------------------------------------------------
-    // 2. Showcase Canvas: Active Laboratory Oscilloscope Sweeps (Beats/Interference)
-    // ----------------------------------------------------------------
-    const osciCanvas = document.getElementById('oscilloscope-canvas');
-    if (osciCanvas) {
-        const ctx = osciCanvas.getContext('2d');
-        let sweepTime = 0;
+  function params() {
+    const L = levels[level];
+    return { L, A: 0.15 + now.y * 0.85, f: L.freq(now.x) };
+  }
 
-        function resizeOsciCanvas() {
-            const rect = osciCanvas.getBoundingClientRect();
-            osciCanvas.width = rect.width;
-            osciCanvas.height = rect.height;
-        }
+  function draw() {
+    if (!w) return;
+    const { L, A, f } = params();
+    // the trace rolls left like a running scope; for damping only the phase moves
+    const shift = reduced ? 0 : time * 0.35;
+    const phase = reduced ? 0 : TAU * f * time * 0.35;
+    const at = (t) => (L.anchored ? t : t + shift);
 
-        resizeOsciCanvas();
-        window.addEventListener('resize', resizeOsciCanvas);
+    drawGrid();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
 
-        function animateOscilloscope() {
-            ctx.clearRect(0, 0, osciCanvas.width, osciCanvas.height);
-            
-            const w = osciCanvas.width;
-            const h = osciCanvas.height;
-            const centerY = h / 2;
-
-            // Draw clean grid lines
-            ctx.strokeStyle = '#08080a';
-            ctx.lineWidth = 1;
-            
-            // Horizontals
-            for (let y = 0; y < h; y += 30) {
-                ctx.beginPath();
-                ctx.moveTo(0, y);
-                ctx.lineTo(w, y);
-                ctx.stroke();
-            }
-            // Verticals
-            for (let x = 0; x < w; x += 30) {
-                ctx.beginPath();
-                ctx.moveTo(x, 0);
-                ctx.lineTo(x, h);
-                ctx.stroke();
-            }
-
-            // Draw Oscilloscope Sweep (Simulating beating frequencies)
-            ctx.beginPath();
-            ctx.strokeStyle = '#00e5ff';
-            ctx.lineWidth = 1.25;
-            ctx.shadowColor = 'rgba(0, 229, 255, 0.4)';
-            ctx.shadowBlur = 4;
-
-            const padding = 20;
-            const plotWidth = w - padding * 2;
-
-            for (let px = 0; px <= plotWidth; px++) {
-                const normX = px / plotWidth; // 0 to 1
-                
-                // Beat math model: sum of two close sine waves
-                // y = A * cos((f1 - f2)/2 * x) * sin((f1 + f2)/2 * x)
-                const f1 = 35.0;
-                const f2 = 38.0;
-                
-                const xVal = normX * 4 * Math.PI;
-                const envelope = Math.cos((f1 - f2) * 0.5 * xVal + sweepTime * 0.05);
-                const carrier = Math.sin((f1 + f2) * 0.5 * xVal + sweepTime * 0.3);
-                
-                const yOffset = envelope * carrier * (h * 0.28);
-                const screenX = padding + px;
-                const screenY = centerY - yOffset;
-
-                if (px === 0) {
-                    ctx.moveTo(screenX, screenY);
-                } else {
-                    ctx.lineTo(screenX, screenY);
-                }
-            }
-            ctx.stroke();
-
-            // Reset shadows
-            ctx.shadowBlur = 0;
-
-            // Sweeping dot indicator on the right edge
-            sweepTime += 0.1;
-            requestAnimationFrame(animateOscilloscope);
-        }
-
-        animateOscilloscope();
+    if (L.parts) {
+      for (let k = 0; k < 3; k++) plot((t) => L.parts(at(t), A, f)[k], L.gain, GOLD, 1.2, 0.35);
     }
+    if (L.envelope) {
+      plot((t) => L.envelope(at(t), A, f), L.gain, GOLD, 1.4, 0.75, [6, 6]);
+      plot((t) => -L.envelope(at(t), A, f), L.gain, GOLD, 1.4, 0.75, [6, 6]);
+    }
+    const sig = (t) => L.y(at(t), A, f, phase);
+    plot(sig, L.gain, TRACE, 7, 0.12); // phosphor bloom
+    plot(sig, L.gain, TRACE, 3.5, 0.25);
+    plot(sig, L.gain, '#d8fdff', 1.6, 1);
 
-});
+    readoutEl.textContent = L.readout(A, f);
+  }
+
+  function frame(ts) {
+    raf = 0;
+    const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0;
+    last = ts;
+    time += dt;
+    const k = 1 - Math.pow(0.0015, dt); // ease toward the pointer
+    now.x += (target.x - now.x) * k;
+    now.y += (target.y - now.y) * k;
+    draw();
+    schedule();
+  }
+
+  function schedule() {
+    if (reduced || !onScreen || document.hidden || raf) return;
+    raf = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    last = 0;
+  }
+
+  // in reduced motion the wave is still: input changes it at once, nothing animates
+  function changed() {
+    if (reduced) { now.x = target.x; now.y = target.y; draw(); }
+    else schedule();
+  }
+
+  function setLevel(i) {
+    level = i;
+    keys.forEach((k, j) => k.setAttribute('aria-pressed', String(j === i)));
+    const L = levels[i];
+    nameEl.textContent = L.name;
+    formulaEl.innerHTML = L.formula; // static strings from this file
+    canvas.setAttribute('aria-label', `Oscilloscope showing ${L.label}: ${formulaEl.textContent}`);
+    draw();
+    changed();
+  }
+
+  // pointer: hover with a mouse, drag with a finger or pen
+  function fromEvent(e) {
+    const r = canvas.getBoundingClientRect();
+    target.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    target.y = Math.min(1, Math.max(0, 1 - (e.clientY - r.top) / r.height));
+    changed();
+  }
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'mouse' || e.buttons) fromEvent(e);
+  });
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    fromEvent(e);
+  });
+
+  // keyboard: arrows bend the wave when the scope has focus
+  canvas.addEventListener('keydown', (e) => {
+    const step = 0.05;
+    if (e.key === 'ArrowRight') target.x = Math.min(1, target.x + step);
+    else if (e.key === 'ArrowLeft') target.x = Math.max(0, target.x - step);
+    else if (e.key === 'ArrowUp') target.y = Math.min(1, target.y + step);
+    else if (e.key === 'ArrowDown') target.y = Math.max(0, target.y - step);
+    else return;
+    e.preventDefault();
+    changed();
+  });
+
+  keys.forEach((k) => k.addEventListener('click', () => setLevel(Number(k.dataset.level))));
+
+  // only animate while the scope is visible and the tab is in front
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      if (onScreen) schedule(); else stop();
+    }).observe(canvas);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else schedule();
+  });
+  reduceQuery.addEventListener('change', (e) => {
+    reduced = e.matches;
+    if (reduced) { stop(); time = 0; changed(); } else schedule();
+  });
+
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener('resize', resize);
+  resize();
+  setLevel(0);
+
+  // ---------- teaser: nothing is requested from YouTube until the visitor clicks ----------
+  const play = document.getElementById('play');
+  if (play) {
+    play.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/0hm9xhovVpg?autoplay=1&rel=0&playsinline=1';
+      frame.title = 'WaveQuest App Teaser';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      const box = document.getElementById('video');
+      box.replaceChildren(frame);
+      frame.focus();
+    }, { once: true });
+  }
+})();

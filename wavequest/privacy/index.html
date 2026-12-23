@@ -5,36 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WaveQuest - Privacy Policy & Terms</title>
     <meta name="description" content="Privacy Policy, Terms of Use, and open-source software attributions for the WaveQuest iOS application.">
+    <link rel="canonical" href="https://kartikkaushik.dev/wavequest/privacy/">
+    <meta name="theme-color" content="#030708">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="../images/icon.webp" type="image/webp">
     <link rel="stylesheet" href="../styles.css">
 </head>
-<body class="privacy-page">
+<body>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Header Navigation -->
-    <header>
-        <div class="container nav-container">
-            <a class='logo' href='/'>
-                <img src="../assets/logo.jpg" alt="WaveQuest Logo" class="logo-img">
+    <header class="top">
+        <div class="wrap top-row">
+            <a class="brand" href="../" aria-label="WaveQuest home">
+                <img src="../images/icon.webp" alt="" width="28" height="28">
                 <span>WaveQuest</span>
             </a>
-            <nav>
-                <ul>
-                    <li><a class='btn-back-home' href='/'>&larr; Back to Home</a></li>
-                </ul>
+            <nav aria-label="Site">
+                <a href="../">&larr; Back to Home</a>
             </nav>
         </div>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="privacy-main">
-        <div class="container article-container">
+    <main id="main">
+        <div class="wrap article">
             
-            <div class="privacy-hero">
+            <div class="article-head">
+                <p class="label">WaveQuest</p>
                 <h1>Privacy & Terms</h1>
-                <p class="privacy-subtitle">Last Updated: June 22, 2026</p>
+                <p class="sub">Last Updated: June 22, 2026</p>
             </div>
 
             <!-- Privacy Section -->
-            <section class="article-section">
+            <section>
                 <h2>Privacy Policy</h2>
                 <p>WaveQuest values your privacy. This application is designed to be fully secure, with a strict philosophy of zero data tracking, collection, or transmission.</p>
                 
@@ -50,11 +52,9 @@
                 <h3>4. Third-Party Integrations</h3>
                 <p>The app does not contain any third-party advertising SDKs, tracking pixels, or external analytical libraries.</p>
             </section>
-            
-            <div class="article-separator"></div>
 
             <!-- Terms of Use Section -->
-            <section class="article-section">
+            <section>
                 <h2>Terms of Use</h2>
                 <p>By installing and using the WaveQuest application, you agree to these simplified terms.</p>
                 
@@ -70,18 +70,16 @@
                 <h3>4. Governing Law</h3>
                 <p>These terms shall be governed in accordance with the laws of Apple's developer agreement guidelines and applicable local regulations.</p>
             </section>
-            
-            <div class="article-separator"></div>
 
             <!-- Third-Party Credits & Compliance Section -->
-            <section class="article-section">
+            <section>
                 <h2>Third-Party Credits & Compliance</h2>
                 <p>WaveQuest is committed to ethical open-source compliance and transparent asset attribution.</p>
                 
                 <h3>KaTeX Mathematical Typesetting</h3>
                 <p>The WaveQuest iOS app embeds the offline <strong>KaTeX</strong> library (Copyright © 2013-2022 Khan Academy and other contributors) to parse and render equations. KaTeX is distributed under the permissive <strong>MIT License</strong> reproduced below:</p>
                 
-                <pre class="license-block">
+                <pre class="license">
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
@@ -101,23 +99,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-container">
-            <div class="footer-left">
-                <span class="footer-brand">
-                    <img src="../assets/logo.jpg" alt="WaveQuest Logo" class="logo-img">
-                    <span>WaveQuest</span>
-                </span>
-                <span>Swift Student Challenge Winner Project</span>
-            </div>
-            <div class="footer-right">
-                <span>Created by Kartik Kaushik</span>
-                <a href='/support' id='link-support'>Support</a>
-                <a href='/privacy' id='link-privacy'>Privacy & Terms</a>
-            </div>
+    <footer class="foot">
+        <div class="wrap foot-row">
+            <span class="foot-brand"><img src="../images/icon.webp" alt="" width="20" height="20">WaveQuest · Swift Student Challenge Winner Project</span>
+            <span class="foot-links">
+                <a href="/">by Kartik Kaushik</a>
+                <a href="../support/" id="link-support">Support</a>
+                <a href="./" id="link-privacy" aria-current="page">Privacy &amp; Terms</a>
+            </span>
         </div>
     </footer>
-
 </body>
 </html>
