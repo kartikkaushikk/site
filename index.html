@@ -29,14 +29,41 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Kartik Kaushik",
-    "jobTitle": "iOS Developer",
-    "url": "https://kartikkaushik.dev/",
-    "image": "https://kartikkaushik.dev/img/og-card.jpg",
-    "award": "Swift Student Challenge 2026",
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Galgotias University" },
-    "sameAs": ["https://github.com/kartikkaushikk", "https://linkedin.com/in/kartik-kaushikk"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kartikkaushik.dev/#website",
+        "name": "Kartik Kaushik",
+        "url": "https://kartikkaushik.dev/",
+        "publisher": { "@id": "https://kartikkaushik.dev/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://kartikkaushik.dev/#person",
+        "name": "Kartik Kaushik",
+        "jobTitle": "iOS Developer",
+        "url": "https://kartikkaushik.dev/",
+        "image": "https://kartikkaushik.dev/img/kartik.webp",
+        "award": "Swift Student Challenge 2026",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Galgotias University",
+          "url": "https://www.galgotiasuniversity.edu.in/"
+        },
+        "homeLocation": {
+          "@type": "Place",
+          "address": { "@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN" }
+        },
+        "knowsAbout": ["Swift", "SwiftUI", "iOS development", "Web development"],
+        "sameAs": [
+          "https://github.com/kartikkaushikk",
+          "https://linkedin.com/in/kartik-kaushikk",
+          "https://apps.apple.com/us/developer/kartik-kaushik/id6783215080",
+          "https://leetcode.com/u/Discombobulated_otter",
+          "https://codeforces.com/profile/smol_vamp"
+        ]
+      }
+    ]
   }
   </script>
   <script type="module" crossorigin src="/assets/index-B2Y4zY_o.js"></script>
