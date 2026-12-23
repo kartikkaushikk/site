@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WaveQuest - Interactive Wave Physics on iOS</title>
-    <meta name="description" content="Reach in, bend a waveform with your fingertips, and watch the math respond. WaveQuest is a premium iOS app to master wave interference, superposition, damping, and modulation.">
+    <meta name="description" content="Reach in, bend a waveform with your fingertips, and watch the math respond. WaveQuest is an iOS app to master wave interference, superposition, damping, and modulation.">
     <meta name="keywords" content="WaveQuest, wave physics, WWDC winner, Swift Student Challenge, signal modulation, core haptics, 3D waves">
     <link rel="icon" href="images/icon.webp" type="image/webp">
-    <link rel="apple-touch-icon" href="images/icon.webp">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <meta name="theme-color" content="#000000">
     <link rel="canonical" href="https://kartikkaushik.dev/wavequest/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kartikkaushik.dev/wavequest/">
     <meta property="og:title" content="WaveQuest - Interactive Wave Physics on iOS">
-    <meta property="og:description" content="Reach in, bend a waveform with your fingertips, and watch the math respond. WaveQuest is a premium iOS app to master wave interference, superposition, damping, and modulation.">
-    <meta property="og:image" content="https://kartikkaushik.dev/wavequest/images/icon.webp">
+    <meta property="og:description" content="Reach in, bend a waveform with your fingertips, and watch the math respond. WaveQuest is an iOS app to master wave interference, superposition, damping, and modulation.">
+    <meta property="og:image" content="https://kartikkaushik.dev/wavequest/assets/logo.jpg">
     <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="styles.css">
     <script type="application/ld+json">
@@ -47,11 +47,11 @@
       },
       "image": "https://kartikkaushik.dev/wavequest/images/icon.webp",
       "screenshot": [
-        "https://kartikkaushik.dev/wavequest/assets/IMG_0022.PNG",
-        "https://kartikkaushik.dev/wavequest/assets/IMG_0021.PNG",
-        "https://kartikkaushik.dev/wavequest/assets/IMG_0024.PNG",
-        "https://kartikkaushik.dev/wavequest/assets/IMG_0020.PNG",
-        "https://kartikkaushik.dev/wavequest/assets/IMG_0025.PNG"
+        "https://kartikkaushik.dev/wavequest/assets/IMG_0022.webp",
+        "https://kartikkaushik.dev/wavequest/assets/IMG_0021.webp",
+        "https://kartikkaushik.dev/wavequest/assets/IMG_0024.webp",
+        "https://kartikkaushik.dev/wavequest/assets/IMG_0020.webp",
+        "https://kartikkaushik.dev/wavequest/assets/IMG_0025.webp"
       ],
       "award": "Swift Student Challenge 2026 winner",
       "featureList": [
@@ -139,7 +139,7 @@
     <header>
         <div class="container nav-container">
             <a href="./" class="logo">
-                <img src="assets/logo.jpg" alt="WaveQuest Logo" class="logo-img">
+                <img src="assets/logo.webp" width="28" height="28" alt="WaveQuest Logo" class="logo-img">
                 <span>WaveQuest</span>
             </a>
             <nav>
@@ -171,23 +171,23 @@
                 <div class="phone-stack-container">
                     <div class="phone-mockup phone-outer-left" style="--hover-tx: -240px; --hover-ty: -15px;">
                         <div class="phone-island"></div>
-                        <img src="assets/IMG_0020.PNG" alt="WaveQuest Damping Screen">
+                        <img src="assets/IMG_0020.webp" width="600" height="1299" decoding="async" alt="WaveQuest Damping Screen">
                     </div>
                     <div class="phone-mockup phone-inner-left" style="--hover-tx: -120px; --hover-ty: -15px;">
                         <div class="phone-island"></div>
-                        <img src="assets/IMG_0021.PNG" alt="WaveQuest Superposition Screen">
+                        <img src="assets/IMG_0021.webp" width="600" height="1299" decoding="async" alt="WaveQuest Superposition Screen">
                     </div>
                     <div class="phone-mockup phone-center" style="--hover-tx: 0px; --hover-ty: -15px;">
                         <div class="phone-island"></div>
-                        <img src="assets/IMG_0022.PNG" alt="WaveQuest Pure Tone Screen">
+                        <img src="assets/IMG_0022.webp" width="600" height="1299" decoding="async" alt="WaveQuest Pure Tone Screen">
                     </div>
                     <div class="phone-mockup phone-inner-right" style="--hover-tx: 120px; --hover-ty: -15px;">
                         <div class="phone-island"></div>
-                        <img src="assets/IMG_0024.PNG" alt="WaveQuest Interference Screen">
+                        <img src="assets/IMG_0024.webp" width="600" height="1299" decoding="async" alt="WaveQuest Interference Screen">
                     </div>
                     <div class="phone-mockup phone-outer-right" style="--hover-tx: 240px; --hover-ty: -15px;">
                         <div class="phone-island"></div>
-                        <img src="assets/IMG_0025.PNG" alt="WaveQuest Modulation Screen">
+                        <img src="assets/IMG_0025.webp" width="600" height="1299" decoding="async" alt="WaveQuest Modulation Screen">
                     </div>
                 </div>
             </div>
@@ -227,12 +227,10 @@
                     <div class="ipad-bezel">
                         <div class="ipad-camera"></div>
                         <div class="ipad-screen">
-                            <iframe 
-                                src="https://www.youtube.com/embed/0hm9xhovVpg?autoplay=1&mute=0&loop=1&playlist=0hm9xhovVpg&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&playsinline=1" 
-                                title="WaveQuest App Teaser" 
-                                allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                allowfullscreen>
-                            </iframe>
+                            <button type="button" class="yt-facade" data-yt="0hm9xhovVpg" data-goatcounter-click="wavequest-teaser-play" aria-label="Play the WaveQuest teaser video">
+                                <img src="https://i.ytimg.com/vi/0hm9xhovVpg/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                                <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -293,7 +291,7 @@
             <div class="container download-box">
                 <h2>Get WaveQuest</h2>
                 <p>WaveQuest is on the App Store for iOS. Download it today to experience the interactive wave sandbox, 5 structured challenges, and unlock the final level horizon.</p>
-                <a href="#" class="btn-app-store" id="btn-download-badge">
+                <a href="https://apps.apple.com/app/id6783214838" class="btn-app-store" id="btn-download-badge" data-goatcounter-click="appstore-wavequest-page" target="_blank" rel="noopener">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.56 2.95-1.39z"/>
                     </svg>
@@ -309,13 +307,14 @@
         <div class="container footer-container">
             <div class="footer-left">
                 <span class="footer-brand">
-                    <img src="assets/logo.jpg" alt="WaveQuest Logo" class="logo-img">
+                    <img src="assets/logo.webp" width="28" height="28" alt="WaveQuest Logo" class="logo-img">
                     <span>WaveQuest</span>
                 </span>
                 <span>Swift Student Challenge Winner Project</span>
             </div>
             <div class="footer-right">
                 <a href="/">Created by Kartik Kaushik</a>
+                <a href="/chalk-and-sum/">Also by Kartik: Chalk &amp; Sum</a>
                 <a href="support/" id="link-support">Support</a>
                 <a href="privacy/" id="link-privacy">Privacy & Terms</a>
             </div>
@@ -323,5 +322,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script data-goatcounter="https://kartikkaushik.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

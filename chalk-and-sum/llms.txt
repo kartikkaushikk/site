@@ -10,7 +10,7 @@
 - Price: free, with ads between levels; Remove Ads is a one-time in-app purchase; coin packs buy extra doodles
 - Age rating: 4+
 - Release date: 23 October 2026
-- Developer: Kartik Kaushik (contact: kartik14704@gmail.com)
+- Developer: Kartik Kaushik (contact: hello@kartikkaushik.dev)
 - App Store: https://apps.apple.com/app/id6817104799
 
 ## Features

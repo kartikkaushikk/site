@@ -149,3 +149,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+// The teaser video loads only when someone presses play: no sound or YouTube requests before that.
+document.querySelectorAll('.yt-facade').forEach((button) => {
+    button.addEventListener('click', () => {
+        const id = button.dataset.yt;
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&loop=1&playlist=${id}&rel=0&playsinline=1&modestbranding=1`;
+        frame.title = 'WaveQuest teaser';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        button.replaceWith(frame);
+        frame.focus();
+    }, { once: true });
+});
