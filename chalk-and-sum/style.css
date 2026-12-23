@@ -1,0 +1,72 @@
+:root {
+  --board: #1f2e27;
+  --ink: #f2eddb;
+  --muted: #b8c2b5;
+  --link: #9fc7e6;
+  --raised: #26372f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--board);
+  color: var(--ink);
+  font: 17px/1.6 "Chalkboard SE", "Comic Neue", ui-rounded, system-ui, sans-serif;
+}
+
+main, footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 16px 24px;
+}
+
+footer { padding-bottom: 48px; color: var(--muted); font-size: 0.9em; }
+
+h1 { font-size: 2.4em; margin: 0.2em 0 0.2em; line-height: 1.15; }
+h2 { font-size: 1.4em; margin-top: 2.2em; }
+h3 { font-size: 1.05em; margin: 1.4em 0 0.2em; }
+a { color: var(--link); }
+.muted, .back { color: var(--muted); }
+.small { font-size: 0.9em; }
+.lede { font-size: 1.15em; color: var(--muted); }
+li { margin-bottom: 0.4em; }
+
+.hero { text-align: center; }
+.icon { border-radius: 22px; }
+
+.cta {
+  display: inline-block;
+  margin-top: 0.4em;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--board);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.shots figure { margin: 0; }
+.shots .tall { grid-row: span 2; }
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: var(--raised);
+}
+
+figcaption { margin-top: 6px; color: var(--muted); font-size: 0.9em; }
+
+@media (max-width: 560px) {
+  .shots { grid-template-columns: minmax(0, 1fr); }
+  .shots .tall { grid-row: auto; max-width: 320px; margin: 0 auto; }
+}
